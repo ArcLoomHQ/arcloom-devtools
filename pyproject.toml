@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arcloom-devtools"
+version = "0.1.0"
+description = "Scaffold and exercise trusted ArcLoom plugins and harnesses"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "arcloom>=0.1.15,<0.2",
+    "arcloom-config>=0.1.6,<0.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+arcloom-devtools = "arcloom_devtools.__main__:main"
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "README.md" }, { file = "LICENSE" }, { file = "src/**/*.py" }]
